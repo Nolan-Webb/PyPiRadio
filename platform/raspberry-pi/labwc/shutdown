@@ -1,0 +1,3 @@
+#!/bin/sh
+# Do not shut down the machine: this only stops our graphical application target.
+systemctl --user stop aperture-session.target

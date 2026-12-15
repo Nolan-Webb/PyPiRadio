@@ -1,0 +1,3 @@
+[Unit]
+Description=Aperture graphical session
+Wants=aperture-shell.service

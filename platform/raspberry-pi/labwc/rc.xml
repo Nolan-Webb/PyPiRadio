@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- Bench-session template. Compositor behavior requires verification on the Pi. -->
+<labwc_config>
+  <keyboard>
+    <keybind key="A-Tab"><action name="NextWindow" /></keybind>
+    <keybind key="W-h">
+      <action name="ForEach">
+        <query identifier="aperture-headunit" />
+        <then>
+          <action name="Focus" />
+          <action name="Raise" />
+        </then>
+      </action>
+    </keybind>
+    <keybind key="W-S-Escape"><action name="Exit" /></keybind>
+  </keyboard>
+  <windowRules>
+    <windowRule identifier="aperture-headunit" serverDecoration="no" />
+  </windowRules>
+</labwc_config>

@@ -1,0 +1,21 @@
+[Unit]
+Description=Aperture automotive shell (simulation)
+PartOf=aperture-session.target
+After=aperture-session.target
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.local/opt/aperture
+ExecStart=%h/.local/opt/aperture/.venv/bin/headunit --mode simulation --fullscreen
+Environment=QT_QPA_PLATFORM=wayland
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=10
+KillSignal=SIGINT
+NoNewPrivileges=yes
+UMask=0077
+StandardOutput=journal
+StandardError=journal
+

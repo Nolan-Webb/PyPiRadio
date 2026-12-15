@@ -1,0 +1,43 @@
+"""UI-facing semantic contracts; no raw CAN, shell commands or receiver internals."""
+
+from collections.abc import Callable
+from typing import Protocol, TypeVar
+
+from headunit.core.state import AudioState, CarPlayStatus, MediaState, VehicleSignal
+
+T_co = TypeVar("T_co", covariant=True)
+
+
+class StateSource(Protocol[T_co]):
+    @property
+    def state(self) -> T_co: ...
+    def subscribe(self, listener: Callable[[], None]) -> Callable[[], None]: ...
+
+
+class AudioService(StateSource[AudioState], Protocol):
+    def set_volume(self, volume: int) -> None: ...
+    def toggle_mute(self) -> None: ...
+
+
+class MediaService(StateSource[MediaState], Protocol):
+    def toggle_play(self) -> None: ...
+    def next(self) -> None: ...
+    def previous(self) -> None: ...
+    def seek(self, position: float) -> None: ...
+    def select_source(self, source: str) -> None: ...
+
+
+class VehicleService(StateSource[tuple[VehicleSignal, ...]], Protocol):
+    pass
+
+
+class CarPlayService(StateSource[CarPlayStatus], Protocol):
+    def connect(self) -> None: ...
+    def disconnect(self) -> None: ...
+
+
+class WindowManager(Protocol):
+    """Return values describe outcomes, not claims of embedding or real launches."""
+
+    def launch(self, app_id: str, *, maintenance: bool) -> str: ...
+    def home(self) -> str: ...

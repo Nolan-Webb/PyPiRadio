@@ -1,0 +1,8 @@
+#!/bin/sh
+# For the dedicated development session only, after labwc has created its display.
+set -eu
+test -n "${WAYLAND_DISPLAY:-}"
+test -n "${DBUS_SESSION_BUS_ADDRESS:-}"
+systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE
+systemctl --user start aperture-session.target
